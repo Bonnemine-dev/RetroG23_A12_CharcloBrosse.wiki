@@ -18,8 +18,11 @@ rectangle CharcloBrosseMenu {
 
    rectangle Jeu {
       Joueur-- (Démarrer une partie de CharcloBrosse)
-      (Démarrer une partie de CharcloBrosse) .> (Ramasser des pièces/billets) : extends
-      (Démarrer une partie de CharcloBrosse) .> (Eliminer des ennemis) : extends
+      (Démarrer une partie de CharcloBrosse) .> (Se déplacer vers gauche ou droite et sauter) : extends
+      (Se déplacer vers gauche ou droite et sauter) .> (Ramasser des pièces/billets) : extends
+      (Se déplacer vers gauche ou droite et sauter) .> (Eliminer des ennemis) : extends
+      (Se déplacer vers gauche ou droite et sauter) .> (Déclencher le bouton "POW") : extends
+      (Déclencher le bouton "POW") .> (Eliminer des ennemis) : extends
       (Démarrer une partie de CharcloBrosse) .> (Obtenir un score supérieur à celui du 10ème dans le top 10) : extends
       (Démarrer une partie de CharcloBrosse) .> (Faire pause) : extends
       (Démarrer une partie de CharcloBrosse) .> (Revenir au menu) : extends
