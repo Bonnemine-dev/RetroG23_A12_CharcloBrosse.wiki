@@ -3,7 +3,6 @@ left to right direction
 
 actor Joueur
 actor DataBaseTop10
-actor RèglesDuJeu
 
 rectangle CharcloBrosseMenu {
 
@@ -31,7 +30,6 @@ rectangle CharcloBrosseMenu {
    rectangle Règles {
       Joueur-- (Consulter les règles du jeu)
       (Consulter les règles du jeu) .> (Revenir au menu) : extends
-      (Consulter les règles du jeu) -- RèglesDuJeu
    }
 }
 ```
