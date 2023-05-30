@@ -3,30 +3,30 @@
 
 abstract Entity{
 {field} 
-# itsPosX : unsigned short int 
-# itsPosY : unsigned short int 
-# itsHeight : unsigned short int 
-# itsWidth : unsigned short int 
+# itsPosX : unsigned short 
+# itsPosY : unsigned short 
+# itsHeight : unsigned short 
+# itsWidth : unsigned short 
 # itsSprite : Sprite
 {method}
 }
 
 class Sprite{
 {field} 
-- itsPosX : unsigned short int 
-- itsPosY : unsigned short int 
-- itsHeight : unsigned short int 
-- itsWidth : unsigned short int
+- itsPosX : unsigned short 
+- itsPosY : unsigned short 
+- itsHeight : unsigned short 
+- itsWidth : unsigned short
 - itsImage : QImage
 {method}
 }
 
 class Spawner{
 {field} 
-- itsSpawnPosX : unsigned short int 
-- itsSpawnPosY : unsigned short int 
-- itsDispawnPosY : unsigned short int 
-- itsDispawnPosY : unsigned short int 
+- itsSpawnPosX : unsigned short 
+- itsSpawnPosY : unsigned short 
+- itsDispawnPosY : unsigned short 
+- itsDispawnPosY : unsigned short 
 - itsSpawnSprite : Sprite
 - itsDispawnSprite : Sprite
 {method}
@@ -40,8 +40,8 @@ class block{
 
 class Player{
 {field}
-- itsSpeedX : short int
-- itsSpeedY : short int
+- itsSpeedX : short
+- itsSpeedY : short
 - itsState : bool
 {method}
 }
@@ -60,9 +60,9 @@ BILL = 500
 
 class Enemy{
 {protected}
-# itsSpeedX : short int
-# itsSpeedY : short int
-# itsState : short int
+# itsSpeedX : short
+# itsSpeedY : short
+# itsState : short
 # {static} itsType : enemyType
 {method}
 + <<static>> move() = 0 : void
@@ -82,18 +82,18 @@ class Standard{
 - itsState
 {method}
 + move() : void
-+ setItsSpeed(theNewSpeed : short int) : void
++ setItsSpeed(theNewSpeed : short) : void
 }
 
 class Jumper{
 {field}
-- itsNbBlockRange : unsigned short int
+- itsNbBlockRange : unsigned short
 {method}
 }
 
 class accelerator{
 {field}
-- itsAccelerationStage : unsigned short int  
+- itsAccelerationStage : unsigned short  
 {method}
 }
 
@@ -110,7 +110,7 @@ class Game{
 {field}
 - itsTileset : TileSet
 - itsScore : unsigned int 
-- itsLevel : unsigned short int
+- itsLevel : unsigned short
 - itsEntityList : vector<Entity*>
 - itsDBScore : DB_Score
 {method}
