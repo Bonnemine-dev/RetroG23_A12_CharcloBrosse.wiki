@@ -1,10 +1,3 @@
-class Trainer{
-{field} 
-
-{method}
-
-}
-
 ```plantuml
 @startuml
 
