@@ -1,5 +1,8 @@
 ```plantuml
 @startuml
+skinparam classAttributeIconSize 0
+skinparam genericDisplay old
+hide empty members
 
 abstract Entity{
 {field} 
@@ -59,13 +62,13 @@ BILL = 500
 }
 
 class Enemy{
-{protected}
+{field}
 # itsSpeedX : short
 # itsSpeedY : short
 # itsState : short
 # {static} itsType : enemyType
 {method}
-+ <<static>> move() = 0 : void
++ <<virtual>> move() = 0 : void
 }
 
 enum enemyType{
@@ -76,22 +79,22 @@ JUMPER
 ACCELERATOR
 }
 
-class Standard{
+class Standard extends Enemy{
 {field}
-- itsSpeed
-- itsState
+- itsSpeed : short
+- itsState : bool
 {method}
 + move() : void
 + setItsSpeed(theNewSpeed : short) : void
 }
 
-class Jumper{
+class Jumper extends Enemy{
 {field}
 - itsNbBlockRange : unsigned short
 {method}
 }
 
-class accelerator{
+class Accelerator extends Enemy{
 {field}
 - itsAccelerationStage : unsigned short  
 {method}
@@ -120,6 +123,12 @@ class tileSet{
 {field}
 - itsSpriteList : vector<Sprite*>
 {method}
+}
+
+class Giant extends Enemy{
+}
+
+class Freezer extends Enemy{
 }
 @enduml
 ```
