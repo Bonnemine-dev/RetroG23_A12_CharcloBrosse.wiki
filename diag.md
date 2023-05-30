@@ -23,7 +23,8 @@ class Sprite{
 - itsPosX : unsigned short int 
 - itsPosY : unsigned short int 
 - itsHeight : unsigned short int 
-- itsWidth : unsigned short int 
+- itsWidth : unsigned short int
+- itsImage : QImage
 {method}
 }
 
