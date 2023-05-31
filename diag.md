@@ -12,6 +12,10 @@ abstract Entity{
 # itsWidth : unsigned short 
 # itsSprite : Sprite
 {method}
++ getItsPosX() : unsigned short
++ getItsPosY() : unsigned short
++ getItsHeight() : unsigned short
++ getItsWidth() : unsigned short
 }
 
 class Sprite{
@@ -22,6 +26,8 @@ class Sprite{
 - itsWidth : unsigned short
 - itsImage : QImage
 {method}
++ display() : void
++ moveTo(newItsPosX : unsigned short, newItsPosX : unsigned short) : void
 }
 
 class Spawner{
@@ -45,13 +51,20 @@ GAME
 class block{
 {field}
 - itsState : bool
+- itsCounter : unsigned short
 {method}
++ getItsState() : bool
++ setItsState(newItsState : bool) : void
++ incrementCounter() : void
 }
 
 class Player{
 {field}
+- itsNumberBrush : unsigned short
 - itsSpeedX : short
 - itsSpeedY : short
+- itsMaxSpeedX : short
+- itsMaxSpeedY : short
 - itsState : bool
 {method}
 + getItsState() : bool
@@ -62,8 +75,9 @@ class Player{
 
 class Money{
 {field}
-- itsType : moneyType
+- itsType : MONEYTYPE
 {method}
++ getItsType() : MONEYTYPE
 }
 
 enum moneyType{
