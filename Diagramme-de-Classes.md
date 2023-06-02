@@ -196,3 +196,48 @@ classDiagram
     TileSet --> Sprite
     HMI --> Entity
 ```
+___
+# Définitions des classes :
+## Entity Class
+
+## Sprite Class
+### +display()
+Affiche le l'image aux coordonnées actuelles
+### +moveTo(x, y)
+Change les coordonnées x et y
+
+## Bloc Class
+### +increment()
+Incrémente le compteur itsCounter jusqu'à la valeur max définit puis setItsState(false) et réinitialise le itsCounter
+
+## Jumper Class
+### +move()
+Avance et saute tout les 3 blocs de 3 blocs avec un itsNbBloc qui se réinitialise quand il touche le sol
+
+## Accelerator Class
+### +move()
+Incrémente la position par sa vitesse multipliée par son état et setItsXSpeed()
+
+## TileSet Class
+### +TileSet()
+Récupère les images du TileSet et vient les ranger dans les listes correspondantes
+
+## DB_Score Class
+### +loadScore()
+Vient chercher les scores dans le fichier hightScore et retourne un vecteur qui les contient
+
+## Level Class
+### +Level()
+Lis dans le json, crée les entités nécessires et les ajoute dans les vecteurs correspondants
+### +removeEnemy(Enemy *) / +removeMoney(Money *)
+Supprime l'Enemy * du vecteur d'Enemy du Level (pareil pour Money *)
+
+## HMI Class
+### +refreshAll()
+Appel toutes les méthodes display() des Entity
+
+## HMI Class
+### +refreshAll()
+
+## Game Class
+### +moveAll()
