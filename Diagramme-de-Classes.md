@@ -242,4 +242,5 @@ Appel toutes les méthodes display() des Entity
 ## Game Class
 ### +moveAll()
 Appel toutes les méthodes move()
+
 oklm
