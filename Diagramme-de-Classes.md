@@ -1,134 +1,198 @@
-```plantuml
-@startuml
-skinparam classAttributeIconSize 0
-skinparam genericDisplay old
-hide empty members
+```mermaid
+classDiagram
+	class Sprite{
+		- itsImage : QPixMap
+		- itsX : unsigned short
+		- itsY : unsigned short*
+		- itsWidth : usigned short
+		- itsHeight : unsigned short
+		+ display() : void
+		+ moveTo(x : unsigned short, y : unsigned short)
+	}
+	class Entity{
+	<<abstract>>
+		# itsX : ushort
+        # itsY : ushort
+        # itsHeight : ushort
+        # itsWidth : ushort
+        + getItsPosX()
+        + getItsPosY()
+        + getItsHeight()
+        + getItsWidth()
+    }
+    class Player{
+        - itsLivesNb : ushort
+        - itsXSpeed : short
+        - itsYSpeed : short
+        - itsMaxXSpeed : short
+        - itsMaxYSpeed : short
+        - itsState : bool
+        + getItsState() : bool
+        + move() : void
+        + setItsXSpeed() : void
+        + setItsYSpeed() : void
+    }
+    class Obstacle
+    class Money{
+        + getItsType()
+    }
+    class Bloc{
+        - itsState : bool
+        - itsCounter : ushort
+        + getItsState() : bool
+        + setItsState(bool newState) : void
+        + increment() : void
+    }
+    class SpawnerDespawner{
+        - itsSpawnX : ushort
+        - itsSpawnY : ushort
+        - itsDespawnX : ushort
+        - itsDespawnY : ushort
+        + display : void()
+    }
+    class Enemy{
+        <<abstract>>
+        # itsXSpeed: short
+        # itsYSpeed: short
+        # itsState: bool
+        # itsType : EnemyType
+        + <<virtual>> move() : void
+        + setItsXSpeed() : void
+        + setItsYSpeed() : void
+        + <<virtual>> setItsState() : void
+    }
+    class Standard
+    class Freezer
+    class Giant
+    class Jumper{
+        - itsNbBlockRan : unsigned short
+        + move() : void
+    }
+    class Accelerator{
+        -itsAccelState :ushort
+        + setItsState: void
+        + move() : void
+    }
+    class Level{
+        - itsLevelFile : string
+        - itsBlockList : vector<Entity*>
+        - itsEnemyList : vector<Entity*>
+        - itsObstacleList : vector<Entity*>
+        - itsMoneyList : vector<Entity*>
+        - itsSpawnerDispawnerList : vector<SpawDIsp*>
+        + getItsBlockList() : vector<Entity*>
+        + getItsEnemyList() : vector<Entity*>
+        + getItsPlayerList() : vector<Entity*>
+        + getItsObstacleList() : vector<Entity*>
+        + getItsMoneyList() : vector<Entity*>
+        + getItsSpawnerDispawnerList() : vector<SpawDIsp*>
+        + removeEnemy(Enemy *) : void
+        + removeMoney(Money *) : void
+        + display() : void
+    }
+    class HMI{
+        + displayMainMenu(HighScores) : void
+        + displayPauseMenu() : void
+        + displayGameOverMenu(Highscores) : void
+        + refreshAll() : void
+    }
+    class DB_Score{
+        - itsFilePath : string
+        + loadScores(): vector <pair <string , uint >>
+        + saveScore(string name, int score): void
+    }
+    class TileSet{
+        - itslFilePath : string
+        - itsPlayerTilesList : QPixMap[]
+        - itsEnemyTilesList : QPixMap[]
+        - itsObstacleTilesList : QPixMap[]
+        - itsSpawnDespTilesList :QPixMap[]
+        - itsMoneyTilesList : QPixMap[]
+        - itsBlocTilesList :QPixMap[]
+        + getPlayerTile(index) : QPixMap
+        + getEnemyTile(index) : QPixMap
+        + getObstacleTile(index) : QPixMap
+        + getSpawnDespTile(index) : QPixMap
+        + getMoneyTile(index) : QPixMap
+        + getBlocTile(index) : QPixMap
+    }
+    class Game{
+        - itsScore : uint
+        - checkCollid(Entity* entityA, Entity* entityB) : bool
+        - checkCollid(Entity* entityA, Spawner/Despawner*  point) : bool
+        + gameLoop() : void
+        - checkAllCollid() : void
+        - checkPlayerToEnemyCollid() : void
+        - checkPlayerToPlayerCollid() : void
+        - checkEnemyToEnemyCollid() : void
+        - checkEnemyToBlocCollid() : void
+        - checkPlayerToBlocCollid() : void
+        - checkEnemyToSpawnerCollid() : void
+        - checkPlayerToMoneyCollid() : void
+        - isLevelFinished() : void
+        - moveAll() : void
+    }
+    class MoneyType{
+        <<enumeration>>
+        RED = 100
+        YELLOW = 250
+        BILL = 500
+    }
+    class EnemyType{
+        <<enumeration>>
+        Standard
+        Freezer
+        Giant
+        Jumper
+        Accelerator
+    }
+    class HMIState{
+    <<enumeration>>
+	    MAINMENU
+		PAUSEMENU
+		GAMEOVER
+		GAME
+    }
 
-abstract Entity{
-{field} 
-# itsPosX : unsigned short 
-# itsPosY : unsigned short 
-# itsHeight : unsigned short 
-# itsWidth : unsigned short 
-# itsSprite : Sprite
-{method}
-}
-
-class Sprite{
-{field} 
-- itsPosX : unsigned short 
-- itsPosY : unsigned short 
-- itsHeight : unsigned short 
-- itsWidth : unsigned short
-- itsImage : QImage
-{method}
-}
-
-class Spawner{
-{field} 
-- itsSpawnPosX : unsigned short 
-- itsSpawnPosY : unsigned short 
-- itsDispawnPosY : unsigned short 
-- itsDispawnPosY : unsigned short 
-- itsSpawnSprite : Sprite
-- itsDispawnSprite : Sprite
-{method}
-}
-
-class block{
-{field}
-- itsState : bool
-{method}
-}
-
-class Player{
-{field}
-- itsSpeedX : short
-- itsSpeedY : short
-- itsState : bool
-{method}
-}
-
-class Money{
-{field}
-- itsType : moneyType
-{method}
-}
-
-enum moneyType{
-RED = 100
-YELLOW = 250
-BILL = 500
-}
-
-class Enemy{
-{field}
-# itsSpeedX : short
-# itsSpeedY : short
-# itsState : short
-# {static} itsType : enemyType
-{method}
-+ <<virtual>> move() = 0 : void
-}
-
-enum enemyType{
-STANDARD
-FREEZER
-GIANT
-JUMPER
-ACCELERATOR
-}
-
-class Standard extends Enemy{
-{field}
-- itsSpeed : short
-- itsState : bool
-{method}
-+ move() : void
-+ setItsSpeed(theNewSpeed : short) : void
-}
-
-class Jumper extends Enemy{
-{field}
-- itsNbBlockRange : unsigned short
-{method}
-}
-
-class Accelerator extends Enemy{
-{field}
-- itsAccelerationStage : unsigned short  
-{method}
-}
-
-class DB_score{
-}
-
-class level{
-{field}
--itsLevelFilePath : string
-{method}
-}
-
-class Game{
-{field}
-- itsTileset : TileSet
-- itsScore : unsigned int 
-- itsLevel : unsigned short
-- itsEntityList : vector<Entity*>
-- itsDBScore : DB_Score
-{method}
-}
-
-class tileSet{
-{field}
-- itsSpriteList : vector<Sprite*>
-{method}
-}
-
-class Giant extends Enemy{
-}
-
-class Freezer extends Enemy{
-}
-@enduml
+    Game --* SpawnerDespawner : - itsSpawnerDespawner[2]
+    Game --* Level : - itsLevel *
+    Game --* HMI : - itsHMI *
+    Game --* DB_Score : - itsDB_Score *
+    Game --* TileSet : - itsTileSet *
+    Game --> Player
+    Game --> Money
+    Game --> Standard
+    Game --> Freezer
+    Game --> Giant
+    Game --> Jumper
+    Game --> Accelerator
+    Game --> Entity
+    Enemy --* EnemyType : - itsType
+    Money --* MoneyType : - itsType
+    HMI --* HMIState : - itsState
+    Entity --* Sprite : - itsSprite *
+    SpawnerDespawner --* Sprite : - itsSpawnerSprite
+    SpawnerDespawner --* Sprite : - itsDespawnerSprite
+    Standard --|> Enemy
+    Freezer --|> Enemy
+    Giant --|> Enemy
+    Jumper --|> Enemy
+    Accelerator --|> Enemy 
+    Enemy --|> Entity
+    Player --|> Entity
+    Obstacle --|> Entity
+    Bloc --|> Entity
+    Money --|> Entity
+    Level --* Enemy
+    Level --* Standard
+    Level --* Freezer
+    Level --* Giant 
+    Level --* Jumper
+    Level --* Accelerator
+    Level --* Money 
+    Level --* Bloc
+    Level --* Obstacle
+    Level --* SpawnerDespawner
+    TileSet --> Sprite
+    HMI --> Entity
 ```
