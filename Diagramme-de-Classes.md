@@ -95,6 +95,9 @@ classDiagram
         + displayPauseMenu() : void
         + displayGameOverMenu(Highscores) : void
         + refreshAll() : void
+        + startGame() : void
+        + displayRules() : void
+        + close() : void
     }
     class DB_Score{
         - itsFilePath : string
