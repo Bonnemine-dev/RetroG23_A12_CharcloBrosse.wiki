@@ -1,4 +1,4 @@
-[Home](Home)
+[-> Home](Home)
 ```mermaid
 classDiagram
 	class Sprite{
