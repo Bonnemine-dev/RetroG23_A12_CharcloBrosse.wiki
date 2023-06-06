@@ -1,3 +1,4 @@
+[Home](Home)
 ```mermaid
 classDiagram
 	class Sprite{
