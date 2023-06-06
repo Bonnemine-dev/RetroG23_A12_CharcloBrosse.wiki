@@ -6,6 +6,6 @@
 
 - [Diagramme de Classes](Diagramme de Classes)
 
-- [ajouter git](ajouter git)
+- [Diagramme](Diagramme)
 
-- [diag](diag)
+- [ajouter git](ajouter git)
