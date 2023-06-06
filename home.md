@@ -1,9 +1,10 @@
 ### HOME PAGE | Projet CharcloBrosse
 
-[Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
-[Diagramme de Classes](Diagramme de Classes)
+- [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
-[ajouter git](ajouter git)
+- [Diagramme de Classes](Diagramme de Classes)
 
-[diag](diag)
+- [ajouter git](ajouter git)
+
+- [diag](diag)
