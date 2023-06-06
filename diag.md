@@ -1,3 +1,4 @@
+[-> Home](Home)
 ```plantuml
 @startuml
 skinparam classAttributeIconSize 0
