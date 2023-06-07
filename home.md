@@ -6,6 +6,8 @@
 
 - [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
+- [Planning prévisionnel](Planning prévisionnel)
+
 - [Diagramme de Classes](Diagramme de Classes)
 
 - [Règles de Travail](Règles de Travail)
