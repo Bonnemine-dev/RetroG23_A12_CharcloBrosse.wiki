@@ -4,10 +4,10 @@
 
 - [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
-- [Diagramme de Classes](Diagramme de Classes)
+- [Diagramme d'analyse](Diagramme d'analyse)
 
 - [Diagramme](Diagramme)
 
 - [Règles de Travail](Règles de Travail)
 
-- [ajouter git](ajouter git)
+- [Tutoriel : Ajouter sur la branch dev](Tutoriel : Ajouter sur la branch dev)
