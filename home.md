@@ -8,6 +8,6 @@
 
 - [Diagramme](Diagramme)
 
-- [Règle de Travail](Règle de Travail)
+- [Règles de Travail](Règles de Travail)
 
 - [ajouter git](ajouter git)
