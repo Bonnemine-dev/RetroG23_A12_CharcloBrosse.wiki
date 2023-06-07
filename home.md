@@ -2,11 +2,11 @@
   
 - [Cahier des Charges](Cahier des Charges)
 
-- [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
-
 - [Diagramme d'analyse](Diagramme d'analyse)
 
-- [Diagramme](Diagramme)
+- [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
+
+- [Diagramme de Classes](Diagramme de Classes)
 
 - [Règles de Travail](Règles de Travail)
 
