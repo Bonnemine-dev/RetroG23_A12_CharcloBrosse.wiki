@@ -10,4 +10,4 @@
 
 - [Règles de Travail](Règles de Travail)
 
-- [Tutoriel : Ajouter sur la branch dev](Tuto : Ajouter sur la branch dev)
+- [Tutoriel : Ajouter sur la branch dev](Tutoriel : Ajouter sur la branch dev)
