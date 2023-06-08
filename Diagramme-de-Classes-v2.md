@@ -42,14 +42,16 @@ class Spawner{
 {method}
 }
 
-enum HMISTATE{
+enum HMISTATE
+{
 MAINMENU
 PAUSEMENU
 GAMEOVER
 GAME
 }
 
-class block{
+class block
+{
 {field}
 - itsState : bool
 - itsCounter : unsigned short
@@ -59,7 +61,8 @@ class block{
 + incrementCounter() : void
 }
 
-class Player{
+class Player
+{
 {field}
 - itsNumberBrush : unsigned short
 - itsSpeedX : short
@@ -74,7 +77,8 @@ class Player{
 + setItsYSpeed() : void
 }
 
-class Money{
+class Money
+{
 {field}
 - itsType : MONEYTYPE
 {method}
@@ -87,7 +91,8 @@ YELLOW = 250
 BILL = 500
 }
 
-class Enemy{
+class Enemy
+{
 {field}
 # itsSpeedX : short
 # itsSpeedY : short
@@ -97,7 +102,8 @@ class Enemy{
 + <<virtual>> move() = 0 : void
 }
 
-enum ENEMYTYPE{
+enum ENEMYTYPE
+{
 STANDARD
 FREEZER
 GIANT
@@ -105,7 +111,8 @@ JUMPER
 ACCELERATOR
 }
 
-class Standard extends Enemy{
+class Standard extends Enemy
+{
 {field}
 - itsSpeed : short
 - itsState : bool
@@ -114,13 +121,15 @@ class Standard extends Enemy{
 + setItsSpeed(theNewSpeed : short) : void
 }
 
-class Jumper extends Enemy{
+class Jumper extends Enemy
+{
 {field}
 - itsNbBlockRange : unsigned short
 {method}
 }
 
-class HMI{
+class HMI
+{
 {field}
 - itsState : HMIState
 {method}
@@ -130,13 +139,15 @@ class HMI{
 + refreshAll() : void
 }
 
-class Accelerator extends Enemy{
+class Accelerator extends Enemy
+{
 {field}
 - itsAccelerationStage : unsigned short  
 {method}
 }
 
-class Level{
+class Level
+{
 {field}
 - itsLevelFile
 - itsBlocks() : vector<Entity*>*
@@ -151,7 +162,8 @@ class Level{
 + removeMoney(Money*) : void
 }
 
-class DB_Score{
+class DB_Score
+{
 {field}
 {method}
 + loadScores(): vector<pair<string , uint>*>*
