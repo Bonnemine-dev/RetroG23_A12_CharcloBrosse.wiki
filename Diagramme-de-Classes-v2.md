@@ -4,37 +4,28 @@
 
 abstract Entity
 {
-# itsPosX : unsigned short 
-# itsPosY : unsigned short 
-# itsHeight : unsigned short 
-# itsWidth : unsigned short 
-# itsSprite : Sprite
-+ getItsPosX() : unsigned short
-+ getItsPosY() : unsigned short
-+ getItsHeight() : unsigned short
-+ getItsWidth() : unsigned short
-}
-
-class Sprite
-{
-- itsPosX : unsigned short 
-- itsPosY : unsigned short 
-- itsHeight : unsigned short 
-- itsWidth : unsigned short
-- itsImage : QImage
-+ display() : void
-+ moveTo(newItsPosX : unsigned short, newItsPosX : unsigned short) : void
+# itsRect : QRect
+# itsSprite : QPixmap *
+# itsX: short 
+# itsY: short 
++ Entity(short x, short y, short height, short width, QPixmap *sprite)
++ getItsX() : short
++ getItsY() : short
++ getItsHeight() : short
++ getItsWidth() : short
++ display(QPainter * painter) : void
++ getItsRect() : QRect *
++ setX( short newX) : void
++ setY( short newY) : void
++ moveTo() : void
 }
 
 class Spawner
 {
-- itsSpawnPosX : unsigned short 
-- itsSpawnPosY : unsigned short 
-- itsDispawnPosY : unsigned short 
-- itsDispawnPosY : unsigned short 
-- itsSpawnSprite : Sprite
-- itsDispawnSprite : Sprite
++ Spawner( short x,  short y,  short height,  short width, QPixmap * sprite)
++ appears(Enemy * enemy) : void
 }
+
 
 enum HMISTATE
 {
@@ -44,27 +35,37 @@ GAMEOVER
 GAME
 }
 
-class block
+class Block
 {
 - itsState : bool
 - itsCounter : unsigned short
++ Block( short x,  short y,  short height,  short width, QPixmap * sprite)
 + getItsState() : bool
 + setItsState(newItsState : bool) : void
-+ incrementCounter() : void
++ increment() : void
++ getItsCounter() : unsigned short
 }
 
 class Player
 {
-- itsNumberBrush : unsigned short
+- itsLivesNb : short
 - itsSpeedX : short
 - itsSpeedY : short
+- isOnTheGround : bool
 - itsMaxSpeedX : short
 - itsMaxSpeedY : short
 - itsState : bool
++ Player( short x,  short y,  short height,  short width, QPixmap * sprite)
 + getItsState() : bool
 + move() : void
-+ setItsXSpeed() : void
-+ setItsYSpeed() : void
++ setItsXSpeed(newItsXSpeed : short) : void
++ setItsYSpeed(newItsYSpeed : short) : void
++ setItsLivesNb(newItsLivesNb : short) : void
++ getItsLivesNb() : short
++ getItsXSpeed() : short
++ getItsYSpeed() : short
++ setIsOnTheGround(newIsOnTheGround : bool) : void
++ getIsOnTheGround() : bool
 }
 
 class Money
@@ -73,7 +74,8 @@ class Money
 + getItsType() : MONEYTYPE
 }
 
-enum moneyType{
+enum moneyType
+{
 RED = 100
 YELLOW = 250
 BILL = 500
@@ -84,44 +86,96 @@ class Enemy
 # itsSpeedX : short
 # itsSpeedY : short
 # itsState : short
-# {static} itsType : enemyType
-+ <<virtual>> move() = 0 : void
-}
-
-enum ENEMYTYPE
-{
-STANDARD
-FREEZER
-GIANT
-JUMPER
-ACCELERATOR
-}
-
-class Standard extends Enemy
-{
-- itsSpeed : short
-- itsState : bool
+# itsType : EnemyType
+# isOnTheGround : bool
++ Enemy( short height,  short width, QPixmap * sprite)
++ getItsXSpeed() : short
++ getItsYSpeed() : short
++ getItsState() : bool
++ getItsType() : EnumType
++ setItsXSpeed(newItsXSpeed : short) : void
++ setItsYSpeed(newItsYSpeed : short) : void
++ setItsState(newItsState : bool) : void
++ setIsOnTheGround(newIsOnTheGround : bool) : void
++ getIsOnTheGround() : bool
 + move() : void
-+ setItsSpeed(theNewSpeed : short) : void
 }
 
-class Jumper extends Enemy
+enum EnemyType
 {
-- itsNbBlockRange : unsigned short
+STANDARD = 100
+FREEZER = 200
+GIANT = 300
+JUMPER = 400
+ACCELERATOR = 500
+}
+
+class Standard
+{
++ Standard( short height,  short width, QPixmap * sprite)
+}
+
+class Jumper
+{
++ Jumper( short height,  short width, QPixmap * sprite)
++ move() : void
 }
 
 class HMI
 {
-- itsState : HMIState
-+ displayMainMenu(HighScores) : void
+- state : MenuState
+- stackedWidget : QStackedWidget *
+- mainMenuWidget : QWidget *
+- pauseMenuWidget : QWidget *
+- gameMenuWidget : QWidget *
+- gameOverMenuWidget : QWidget *
+- keyPressEvent(QKeyEvent* event) : void
+- keyReleaseEvent(QKeyEvent* event) : void
+- mainLayout : QVBoxLayout *
+- pauseLayout : QVBoxLayout *
+- gameOverLayout : QVBoxLayout *
+- gameLayout : QVBoxLayout *
+- rulesLayout : QVBoxLayout *
+- rulesText : QLabel *
+- scoresLabel : QLabel *
+- scoresLabelGameOver : QLabel *
+- startGameButton : QPushButton *
+- rulesButton : QPushButton *
+- quitGameButton : QPushButton *
+- resumeButton : QPushButton *
+- quitToMainButton : QPushButton *
+- quitToMainButton2 : QPushButton *
+- goBackButton : QPushButton *
+- itsLevel : Level *
+- itsPlayer : Player *
+- itsGame : Game *
+- itsTimer : QTimer *
+- paintEvent(QPaintEvent* event) : void
++ HMI(Level *itsLevel, Player *itsPlayer, Game * game, QWidget *parent = nullptr)
++ <<virtual>> ~HMI()
++ displayMainMenu(std::vector <std::pair <std::string , unsigned int >> highscores) : void
 + displayPauseMenu() : void
-+ displayGameOverMenu(Highscores) : void
++ displayGameOverMenu(std::vector <std::pair <std::string , unsigned int >> highscores) : void
++ displayGame() : void
++ startGame() : void
++ displayRules() : void
++ close() : void
++ resume() : void
++ leave() : void
 + refreshAll() : void
++ gameLoop() : void
 }
 
-class Accelerator extends Enemy
+class Accelerator
 {
-- itsAccelerationStage : unsigned short  
++ Accelerator( short height,  short width, QPixmap * sprite)
++ move() : void
+}
+
+enum Sides
+{
+LEFT = 0
+RIGHT = 1
 }
 
 class Level
@@ -162,15 +216,32 @@ class Game
 
 class tileSet
 {
-- itsSpriteList : vector<Sprite*>
+- itsPlayerTile : QPixmap*
+- itsBlockTilesList[2] : QPixmap*
+- itsGroundTile : QPixmap*
+- itsEnemyTilesList[2] : QPixmap*
+- itsSpawnerTilesList[2] : QPixmap*
+- itsDespawnerTilesList[2] : QPixmap*
++ TileSet(std::string aFilePath) : QPixmap*
++ getItsPlayerTile() : QPixmap*
++ getItsBlockTile() : QPixmap*
++ getItsBlockHitTile() : QPixmap*
++ getItsGroundTile() : QPixmap*
++ getItsEnemyTile() : QPixmap*
++ getItsEnemyHitTile() : QPixmap*
++ getItsSpawnerTile(index : unsigned short) : QPixmap*
++ getItsDespawnerTile(index : unsigned short) : QPixmap*
 }
 
-class Giant extends Enemy
+class Giant
 {
++ Giant ( short height,  short width, QPixmap * sprite)
 }
 
 class Freezer extends Enemy
 {
++ Freezer ( short height,  short width, QPixmap * sprite)
++ move() : void
 }
 
 @enduml
