@@ -2,9 +2,9 @@
   
 - [Cahier des Charges](Cahier des Charges)
 
-- [Diagramme de Classes v1](Diagramme de Classes v1)
+- [Diagramme de Classes initial](Diagramme de Classes initial)
 
-- [Diagramme de Classes v2](Diagramme de Classes v2)
+- [Diagramme de Classes actualisé](Diagramme de Classes actualisé)
 
 - [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
