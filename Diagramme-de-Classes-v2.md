@@ -26,6 +26,11 @@ class Spawner
 + appears(Enemy * enemy) : void
 }
 
+class Despawner
+{
++ Despawner( short x,  short y,  short height,  short width, QPixmap * sprite)
++ disappears(Enemy * enemy) : void
+}
 
 enum HMISTATE
 {
@@ -180,16 +185,34 @@ RIGHT = 1
 
 class Level
 {
-- itsLevelFile
-- itsBlocks() : vector<Entity*>*
-- itsEnemies() : vector<Entity*>*
-- itsPlayers() : vector<Entity*>*
-- itsObstacles() : vector<Entity*>*
-- itsMoney() : vector<Entity*>*
-- itsSpawners() : vector<Spawner*>
-+ display() : void
-???+ allgetterremoveEnemy(Enemy *) : void???
-+ removeMoney(Money*) : void
+- itsId : unsigned short
+- itsMinDelay : unsigned short
+- itsMaxDelay : unsigned short
+- itsLevelFile : string
+- itsBlockList : vector<Block *>
+- itsEnemiesList : vector<Enemy *>
+- itsRemainingEnemies : vector<Enemy *>
+- itsSpawnerList : vector<Spawner *>
+- itsDespawnerList : vector<Despawner *>
+- itsEnemyAppearsTimes : vector<short : unsigned>
+- itsEnemyAppearsSides : vector<Sides>
+- active : bool
++ Level(std::string levelFilePath, TileSet * tileSet)
++ getItsBlockList() : vector<Block *>
++ getItsEnemiesList() : vector<Enemy *>
++ getItsSpawnerList(): vector<Spawner *>
++ getItsDespawnerList() : vector<Despawner *>
++ display(painter : QPainter *) : void
++ removeEnemy(enemy : Enemy *) : void
++ getItsId() : unsigned short
++ getItsMinDelay() : unsigned short
++ getItsMaxDelay() : unsigned short
++ getItsEnemyAppearsTimes() : vector<unsigned short>
++ getItsEnemyAppearsSides() : vector<Sides>
++ getItsRemainingEnemies() : vector<Enemy *>
++ appears(enemy : Enemy *)
++ activate() : void
++ isActive() : bool
 }
 
 class DB_Score
@@ -200,7 +223,8 @@ class DB_Score
 
 class Game
 {
-- itsTileSet : TileSet
+- itsTileSet : TileSet *
+- itsPlayer : Player *
 - itsScore : unsigned int 
 - itsLevel : unsigned short
 - itsEntityList : vector<Entity*>
