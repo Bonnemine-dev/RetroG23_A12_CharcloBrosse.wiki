@@ -282,5 +282,13 @@ class Freezer
 + move() : void
 }
 
+Standard--|> Enemy
+Jumper--|> Enemy
+Accelerator--|> Enemy
+Giant--|> Enemy
+Freezer--|> Enemy
+Level *-- Enemy
+Game --> Entity
+
 @enduml
 ```
