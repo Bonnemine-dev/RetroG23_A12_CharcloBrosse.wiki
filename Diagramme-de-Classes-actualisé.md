@@ -306,7 +306,11 @@ Level *-- Block
 Level *-- Spawner
 Level *-- Despawner
 Level *-- TileSet
-
+HMI --> DB_Score
+Money --> MoneyType
+HMI --> HMISTATE
+Enemy --> EnemyType
+Level --> Sides
 
 @enduml
 ```
