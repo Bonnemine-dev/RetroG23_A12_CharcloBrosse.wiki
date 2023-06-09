@@ -75,11 +75,11 @@ class Player
 
 class Money
 {
-- itsType : MONEYTYPE
-+ getItsType() : MONEYTYPE
+- itsType : MoneyType
++ getItsType() : MoneyType
 }
 
-enum moneyType
+enum MoneyType
 {
 RED = 100
 YELLOW = 250
@@ -311,6 +311,7 @@ Money --> MoneyType
 HMI --> HMISTATE
 Enemy --> EnemyType
 Level --> Sides
+Level *-- Money
 
 @enduml
 ```
