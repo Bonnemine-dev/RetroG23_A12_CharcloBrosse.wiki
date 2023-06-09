@@ -252,7 +252,7 @@ class Game
 + gameLoop() : void
 }
 
-class tileSet
+class TileSet
 {
 - itsPlayerTile : QPixmap*
 - itsBlockTilesList[2] : QPixmap*
@@ -282,13 +282,31 @@ class Freezer
 + move() : void
 }
 
-Standard--|> Enemy
-Jumper--|> Enemy
-Accelerator--|> Enemy
-Giant--|> Enemy
-Freezer--|> Enemy
+Standard --|> Enemy
+Jumper --|> Enemy
+Accelerator --|> Enemy
+Giant --|> Enemy
+Freezer --|> Enemy
+Block --|> Enemy
+Player --|> Entity
+Spawner --|> Entity
+Spawner --> Enemy
+Despawner --|> Entity
+Despawner --> Spawner
+Despawner --> Enemy
+Enemy --|> Entity
+Game *-- TileSet
+Game *-- Player
+Game *-- Level
+Game *-- HMI
+HMI --> Level
+HMI --> Player
 Level *-- Enemy
-Game --> Entity
+Level *-- Block
+Level *-- Spawner
+Level *-- Despawner
+Level *-- TileSet
+
 
 @enduml
 ```
