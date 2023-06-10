@@ -6,7 +6,7 @@
 
 - [Diagramme de Classes actualisé](Diagramme de Classes actualisé)
 
-- [Diagramme de Séquence gameloop](Diagramme de Séquence gameloop())
+- [Diagramme de Séquence gameloop](https://forge.iut-larochelle.fr/va-falloir-brosser/retrog23_a12_charclobrosse/-/wikis/Diagramme-de-S%C3%A9quence-gameloop())
 
 - [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
