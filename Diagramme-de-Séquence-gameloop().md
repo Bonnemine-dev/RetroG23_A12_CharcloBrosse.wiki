@@ -45,15 +45,7 @@ alt Remaining Enemies Exist
         itsPlayer -> itsLevel: getItsEnemiesList()
         itsPlayer -> itsLevel: getItsRemainingEnemies()
         itsPlayer -> itsPlayer: getItsLivesNb()
-
-        alt All Enemies Eliminated
-            itsLevel -> itsLevel: getItsEnemiesList()
-            itsLevel -> itsLevel: getItsRemainingEnemies()
-            itsLevel -> itsLevel: empty()
-            itsPlayer -> itsHMI: stopGame()
-        else Continue Game
-            itsPlayer -> itsHMI: stopGame()
-        end
+        itsPlayer -> itsHMI: stopGame()
     else Continue Game
         itsLevel -> Game: checkAllCollid()
         Game -> Game: moveAll()
