@@ -40,45 +40,45 @@
 
 ### Lundi
 
-- Kevin :
-- Arthur :
-- Tom :
-- Erwan : 
-- Melvin :
+- Kevin : Test de test pour le diapo
+- Arthur : Ces des fausses phrasse pas la peine
+- Tom : Dur dur ce diapo
+- Erwan : Test de test pour le diapo
+- Melvin : Ces des fausses phrasse pas la peine
 - Groupe :
 
 ### Mardi
 
-- Kevin :
-- Arthur :
-- Tom :
-- Erwan : 
-- Melvin :
+- Kevin : Test de test pour le diapo
+- Arthur : Ces des fausses phrasse pas la peine
+- Tom : Dur dur ce diapo
+- Erwan : Test de test pour le diapo
+- Melvin : Ces des fausses phrasse pas la peine
 - Groupe :
 
 ### Mercredi
 
-- Kevin :
-- Arthur :
-- Tom :
-- Erwan : 
-- Melvin :
+- Kevin : Ces des fausses phrasse pas la peine
+- Arthur : Test de test pour le diapo
+- Tom : Dur dur ce diapo
+- Erwan :  Ces des fausses phrasse pas la peine
+- Melvin : Test de test pour le diapo
 - Groupe :
 
 ### Jeudi
 
-- Kevin :
-- Arthur :
-- Tom :
-- Erwan : 
-- Melvin :
-- Groupe :
+- Kevin : Ces des fausses phrasse pas la peine
+- Arthur : Dur dur ce diapo
+- Tom : Test de test pour le diapo
+- Erwan : Dur dur ce diapo
+- Melvin : Ces des fausses phrasse pas la peine
+- Groupe : Test de test pour le diapo
 
 ### Vendredi
 
-- Kevin :
-- Arthur :
-- Tom :
-- Erwan : 
-- Melvin :
+- Kevin : Ces des fausses phrasse pas la peine
+- Arthur : Test de test pour le diapo
+- Tom : Dur dur ce diapo
+- Erwan : Ces des fausses phrasse pas la peine
+- Melvin : Test de test pour le diapo
 - Groupe :
