@@ -16,43 +16,41 @@ alt Remaining Enemies Exist
     itsLevel -> itsEllapsedTime: >= itsLevel.getItsEnemyAppearsTimes().at(pos)
 
     alt Enemy Appears
-        itsLevel -> itsLevel: getItsRemainingEnemies().at(pos)
+        itsLevel -> Game: appears(enemy)
+        Game -> itsLevel: getItsSpawnerList()
         itsLevel -> itsLevel: getItsEnemyAppearsSides().at(pos)
-        itsLevel -> itsLevel: getItsEnemyAppearsTimes().empty()
-        itsEllapsedTime -> itsLevel: >= itsLevel.getItsEnemyAppearsTimes().at(pos)
-
-        alt Enemy Appears Condition
+        itsLevel -> itsLevel: getItsRemainingEnemies().at(pos)
+        itsLevel -> itsLevel: appears(enemy)
+        itsLevel -> itsLevel: setItsXSpeed(-STANDARD_ENEMY_SPEED)
+        itsLevel -> itsLevel: switch(side)
+        
+        alt side = LEFT
             itsLevel -> itsLevel: getItsSpawnerList().at(0)
+            itsLevel -> itsLevel: appears(enemy)
+        else side = RIGHT
             itsLevel -> itsLevel: getItsSpawnerList().at(1)
             itsLevel -> itsLevel: appears(enemy)
-            itsLevel -> itsLevel: setItsXSpeed(-STANDARD_ENEMY_SPEED)
-            itsLevel -> itsLevel: switch(side)
-            itsLevel -> itsLevel: appears(enemy)
-            itsLevel -> itsLevel: setItsXSpeed(-STANDARD_ENEMY_SPEED)
-        else No Enemy Appears
-            itsLevel -> itsEllapsedTime: < itsLevel.getItsEnemyAppearsTimes().at(pos)
-            itsEllapsedTime -> Game: itsEllapsedTime = 0
         end
-    else No Remaining Enemies
-        itsLevel -> itsLevel: getItsRemainingEnemies().size()
-        itsLevel -> itsLevel: getItsEnemyAppearsTimes().empty()
+        itsLevel -> itsLevel: appears(enemy)
+        itsEllapsedTime -> Game: itsEllapsedTime = 0
+    else No Enemy Appears
+        itsLevel -> itsEllapsedTime: < itsLevel.getItsEnemyAppearsTimes().at(pos)
+        itsEllapsedTime -> Game: itsEllapsedTime = 0
     end
 
-    Game -> itsLevel: getItsEnemiesList()
-    itsLevel -> itsPlayer: getItsLivesNb()
+    Game -> itsLevel: getItsRemainingEnemies().size()
 
     alt Game Over
-        itsLevel -> itsPlayer: getItsEnemiesList()
-        itsLevel -> itsPlayer: getItsRemainingEnemies()
-        itsPlayer -> itsLevel: empty()
+        itsLevel -> itsPlayer: getItsLivesNb()
+        itsPlayer -> itsLevel: getItsEnemiesList()
+        itsPlayer -> itsLevel: getItsRemainingEnemies()
         itsPlayer -> itsPlayer: getItsLivesNb()
         itsPlayer -> itsHMI: stopGame()
     else Continue Game
-        Game -> Game: checkAllCollid()
+        itsLevel -> Game: checkAllCollid()
         Game -> Game: moveAll()
         Game -> itsHMI: refreshAll()
-        itsPlayer -> Game: countJump = countJump - 1
-        itsLevel -> itsPlayer: getItsLivesNb()
+        Game -> Game: countJump = countJump - 1
     end
 end
 
