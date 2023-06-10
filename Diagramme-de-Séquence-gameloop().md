@@ -56,5 +56,9 @@ alt Remaining Enemies Exist
     end
 end
 
+deactivate itsLevel
+deactivate itsPlayer
+deactivate itsHMI
+deactivate Game
 @enduml
 ```
