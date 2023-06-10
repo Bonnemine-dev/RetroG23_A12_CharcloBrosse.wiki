@@ -40,7 +40,7 @@ opt Remaining Enemies Exist
 
     Game -> itsLevel: getItsRemainingEnemies().size()
 
-    alt Game Over
+    alt Game Over -> zero lives or enemies left to eliminate
         itsLevel -> itsPlayer: getItsLivesNb()
         itsPlayer -> itsLevel: getItsEnemiesList()
         itsPlayer -> itsLevel: getItsRemainingEnemies()
