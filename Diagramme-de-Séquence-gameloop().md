@@ -11,7 +11,7 @@ participant itsHMI
 
 Game -> itsEllapsedTime: += 0.016
 
-alt Remaining Enemies Exist
+opt Remaining Enemies Exist
     itsLevel -> itsLevel: getItsRemainingEnemies()
     itsLevel -> itsEllapsedTime: >= itsLevel.getItsEnemyAppearsTimes().at(pos)
 
