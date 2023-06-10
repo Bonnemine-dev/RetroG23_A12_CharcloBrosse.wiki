@@ -1,3 +1,4 @@
+[-> Home](Home)
 ```plantuml
 @startuml
 title Game Loop - CarcloBrosse
