@@ -6,6 +6,8 @@
 
 - [Diagramme de Classes actualisé](Diagramme de Classes actualisé)
 
+- [Diagramme de Séquence gameloop()](Diagramme de Séquence gameloop())
+
 - [Diagramme de Cas d'Utilisation](Diagramme de Cas d'Utilisation)
 
 - [Planning prévisionnel](Planning prévisionnel)
