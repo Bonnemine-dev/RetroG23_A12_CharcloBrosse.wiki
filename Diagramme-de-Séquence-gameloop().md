@@ -11,7 +11,7 @@ participant itsHMI
 
 Game -> itsEllapsedTime: += 0.016
 
-opt Remaining Enemies Exist
+alt Remaining Enemies Exist
     itsLevel -> itsLevel: getItsRemainingEnemies()
     itsLevel -> itsEllapsedTime: >= itsLevel.getItsEnemyAppearsTimes().at(pos)
 
@@ -40,12 +40,20 @@ opt Remaining Enemies Exist
 
     Game -> itsLevel: getItsRemainingEnemies().size()
 
-    alt Game Over -> zero lives or enemies left to eliminate
+    alt Game Over
         itsLevel -> itsPlayer: getItsLivesNb()
         itsPlayer -> itsLevel: getItsEnemiesList()
         itsPlayer -> itsLevel: getItsRemainingEnemies()
         itsPlayer -> itsPlayer: getItsLivesNb()
-        itsPlayer -> itsHMI: stopGame()
+
+        alt All Enemies Eliminated
+            itsLevel -> itsLevel: getItsEnemiesList()
+            itsLevel -> itsLevel: getItsRemainingEnemies()
+            itsLevel -> itsLevel: empty()
+            itsPlayer -> itsHMI: stopGame()
+        else Continue Game
+            itsPlayer -> itsHMI: stopGame()
+        end
     else Continue Game
         itsLevel -> Game: checkAllCollid()
         Game -> Game: moveAll()
