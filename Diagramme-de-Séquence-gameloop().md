@@ -1,7 +1,7 @@
 [-> Home](Home)
 ```plantuml
 @startuml
-title Game Loop - CarcloBrosse
+title Game Loop - CharcloBrosse
 
 actor Game
 participant itsEllapsedTime
