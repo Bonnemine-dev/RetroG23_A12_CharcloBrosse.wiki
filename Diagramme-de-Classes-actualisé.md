@@ -1,6 +1,5 @@
 [-> Home](Home)
 ```plantuml
-@startuml
 
 class Entity {
     # itsRect: QRect
@@ -63,20 +62,10 @@ enum BlockType {
     POW
 }
 
-enum Direction {
-    EAST,
-    WEST
-}
-
 enum MoneyType {
     RED,
     YELLOW,
     BILL
-}
-
-enum Sides {
-    LEFT,
-    RIGHT
 }
 
 class Block {
@@ -138,9 +127,9 @@ class Money {
     + display(painter: QPainter *)
 }
 
-@startuml
 
-class Enemy {
+class Enemy 
+{
     # itsXSpeed: short
     # itsYSpeed: short
     # itsState: bool
@@ -176,7 +165,8 @@ class Jumper
 + move() : void
 }
 
-class HMI {
+class HMI 
+{
     - DBSCORE: DB_Score *
     - state: MenuState
     - stackedWidget: QStackedWidget *
@@ -296,8 +286,6 @@ class DB_Score {
 }
 
 
-@startuml
-
 class Game {
     - tileSetPath: std::string
     - itsTileSet: TileSet*
@@ -415,24 +403,23 @@ Despawner --> Enemy
 Enemy --|> Entity
 Player --> MoveX
 Block --> BlockType
-
+Enemy --> EnemyType
 Game *-- TileSet
 Game *-- Player
 Game *-- Level
 Game *-- HMI
+Game *-- Money
 HMI --> Level
 HMI --> Player
+HMI --> DB_Score
+HMI --> MenuState
 Level *-- Enemy
 Level *-- Block
 Level *-- Spawner
 Level *-- Despawner
 Level *-- TileSet
-HMI --> DB_Score
-Money --> MoneyType
-HMI --> MenuState
-Enemy --> EnemyType
-Level --> Sides
 Level *-- Money
-
-@enduml
+Money --> MoneyType
+Money --|> Entity
+Player --> MoveX
 ```
