@@ -405,7 +405,7 @@ Jumper --|> Enemy
 Accelerator --|> Enemy
 Giant --|> Enemy
 Freezer --|> Enemy
-Block --|> Enemy
+Block --|> Entity
 Player --|> Entity
 Spawner --|> Entity
 Spawner --> Enemy
@@ -413,6 +413,9 @@ Despawner --|> Entity
 Despawner --> Spawner
 Despawner --> Enemy
 Enemy --|> Entity
+Player --> MoveX
+Block --> BlockType
+
 Game *-- TileSet
 Game *-- Player
 Game *-- Level
