@@ -126,49 +126,69 @@ class Jumper
 + move() : void
 }
 
-class HMI
-{
-- state : MenuState
-- stackedWidget : QStackedWidget *
-- mainMenuWidget : QWidget *
-- pauseMenuWidget : QWidget *
-- gameMenuWidget : QWidget *
-- gameOverMenuWidget : QWidget *
-- keyPressEvent(event : QKeyEvent*) : void
-- keyReleaseEvent(event : QKeyEvent*) : void
-- mainLayout : QVBoxLayout *
-- pauseLayout : QVBoxLayout *
-- gameOverLayout : QVBoxLayout *
-- gameLayout : QVBoxLayout *
-- rulesLayout : QVBoxLayout *
-- rulesText : QLabel *
-- scoresLabel : QLabel *
-- scoresLabelGameOver : QLabel *
-- startGameButton : QPushButton *
-- rulesButton : QPushButton *
-- quitGameButton : QPushButton *
-- resumeButton : QPushButton *
-- quitToMainButton : QPushButton *
-- quitToMainButton2 : QPushButton *
-- goBackButton : QPushButton *
-- itsLevel : Level *
-- itsPlayer : Player *
-- itsGame : Game *
-- itsTimer : QTimer *
-- paintEvent(event : QPaintEvent*) : void
-+ HMI(itsLevel : Level *, itsPlayer : Player *, game : Game *, parent = nullptr : QWidget *)
-+ <<virtual>> ~HMI()
-+ displayMainMenu(vector <pair <string , unsigned int >> highscores) : void
-+ displayPauseMenu() : void
-+ displayGameOverMenu(vector <pair <string , unsigned int >> highscores) : void
-+ displayGame() : void
-+ startGame() : void
-+ displayRules() : void
-+ close() : void
-+ resume() : void
-+ leave() : void
-+ refreshAll() : void
-+ gameLoop() : void
+class HMI {
+    - DBSCORE: DB_Score *
+    - state: MenuState
+    - stackedWidget: QStackedWidget *
+    - mainMenuWidget: QWidget *
+    - pauseMenuWidget: QWidget *
+    - gameMenuWidget: QWidget *
+    - gameOverMenuWidget: QWidget *
+    - rulesMenuWidget: QWidget *
+    - gameOverTop10MenuWidget: QWidget *
+    - mainLayout: QVBoxLayout *
+    - middleLayout: QHBoxLayout *
+    - leftLayout: QVBoxLayout *
+    - rightLayout: QVBoxLayout *
+    - pauseLayout: QVBoxLayout *
+    - gameOverLayout: QVBoxLayout *
+    - gameLayout: QVBoxLayout *
+    - rulesLayout: QVBoxLayout *
+    - levelLayout: QVBoxLayout *
+    - gameTitleLabel: QLabel *
+    - rulesText: QLabel *
+    - gameOverTop10Layout: QVBoxLayout *
+    - congratulationsMessage: QLabel *
+    - scoresLabel: QLabel *
+    - scoreLabelGameOver: QLabel *
+    - gameOverLabel: QLabel *
+    - startGameButton: QPushButton *
+    - rulesButton: QPushButton *
+    - quitGameButton: QPushButton *
+    - resumeButton: QPushButton *
+    - quitToMainButton: QPushButton *
+    - quitToMainButton2: QPushButton *
+    - goBackButton: QPushButton *
+    - submitScoreButton: QPushButton *
+    - nameInput: QLineEdit *
+    - itsLevelNumberText: QLabel *
+    - itsLevel: Level *
+    - itsPlayer: Player *
+    - itsGame: Game *
+    - itsTimer: QTimer *
+    - itsStartLevelTimer: QTimer *
+    - itsLevelTimer: QTimer *
+    - timeRemaining: long long
+    + HMI(itsPlayer: Player *, game: Game *, parent: QWidget = nullptr)
+    + setLevel(level: Level *)
+    + displayLevelNumber()
+    + getTimerRemainingTime(): int
+    + displayMainMenu(highscores: std::vector<std::pair<std::string, unsigned int>>)
+    + displayPauseMenu()
+    + displayGameOverMenu()
+    + displayGameOverMenuTOP10()
+    + displayGame()
+    + startGame()
+    + displayRules()
+    + close()
+    + resume()
+    + leave()
+    + startLevel()
+    + levelTimeout()
+    + refreshAll()
+    + gameLoop()
+    + stopGame()
+    + submitScore()
 }
 
 class Accelerator
