@@ -1,0 +1,4 @@
+```plantuml
+Class Entity
+
+```
